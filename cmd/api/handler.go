@@ -18,7 +18,7 @@ func (app *application) calculater(w http.ResponseWriter, r *http.Request) {
 	res, err := service.Calculate(payload.Operand1, payload.Operand2, payload.Operation)
 	if err != nil {
 		switch {
-		case errors.Is(err, service.DivideByZero):
+		case errors.Is(err, service.ErrDivideByZero):
 			app.badrequest(w, r, err.Error())
 		default:
 			app.internalServerErr(w, r, err.Error())

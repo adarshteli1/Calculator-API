@@ -10,8 +10,7 @@ import (
 )
 
 type application struct {
-	addr     string
-	grpcAddr string
+	addr string
 }
 
 func (app *application) mount() http.Handler {

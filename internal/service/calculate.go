@@ -5,7 +5,7 @@ import (
 	"errors"
 )
 
-var DivideByZero = errors.New("Cannot Divide By Zero")
+var ErrDivideByZero = errors.New("cannot Divide By Zero")
 
 func Calculate(num1 float64, num2 float64, op string) (model.Response, error) {
 	var payload model.Response
@@ -21,14 +21,14 @@ func Calculate(num1 float64, num2 float64, op string) (model.Response, error) {
 		answer = num1 * num2
 	case "/":
 		if num2 == 0.0 {
-			return payload, DivideByZero
+			return payload, ErrDivideByZero
 		} else {
 			answer = num1 / num2
 
 		}
 
 	default:
-		return payload, errors.New("Invalid operator")
+		return payload, errors.New("invalid operator")
 
 	}
 	payload = model.Response{
